@@ -62,12 +62,25 @@ The script writes skill files to `~/.claude/skills/` and agents to `~/.claude/ag
 /ads generate         # generate ad creatives (requires banana-claude)
 ```
 
-Image generation (`/ads generate`, `/ads photoshoot`) additionally requires [banana-claude](https://github.com/AgriciDaniel/banana-claude):
+## Image generation (banana-claude)
+
+`/ads generate` and `/ads photoshoot` need [banana-claude](https://github.com/AgriciDaniel/banana-claude), which uses Google Gemini (Nano Banana) for image gen.
+
+The upstream `install.sh` must be run from a clone — it copies from its own script directory, so a piped `curl | bash` will fail.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/AgriciDaniel/banana-claude/main/install.sh | bash
-# then in Claude Code:
-/banana setup
+git clone --depth 1 https://github.com/AgriciDaniel/banana-claude.git
+cd banana-claude
+./install.sh                       # skill only — configure MCP later
+# or
+./install.sh --with-mcp YOUR_KEY   # skill + MCP in one step
+```
+
+Get a free API key at <https://aistudio.google.com/apikey>. Then in Claude Code:
+
+```
+/banana setup        # if you didn't pass --with-mcp
+/banana generate "a cat astronaut in space"
 ```
 
 ## Uninstall
